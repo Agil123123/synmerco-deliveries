@@ -504,8 +504,9 @@ No change. From the delivered CSVs `tx-queue-pull2.csv` and `tx-queue-pull3.csv`
 
 ### Report-list rows (every GIS_Report file shown)
 
-The list at R1 shows 101 files whose name ends `GIS_Report_<Month><Year>.xlsx` (plus co-located battery reports, not used). The two latest are October 2026 and September 2026. Each row below is the file name as shown, with its download doclookupId.
+The list at R1 shows 101 files whose name ends `GIS_Report_<Month><Year>.xlsx` (plus co-located battery reports, not used). Each row below is the file name as shown, with its download doclookupId.
 
+```
 RPT.00015933.0000000000000000.20261102.150249942.GIS_Report_October2026.xlsx (doclookupId 1293955078)
 RPT.00015933.0000000000000000.20261001.160829144.GIS_Report_September2026.xlsx (doclookupId 1281327706)
 RPT.00015933.0000000000000000.20260901.143805843.GIS_Report_August2026.xlsx (doclookupId 1269363208)
@@ -607,18 +608,29 @@ RPT.00015933.0000000000000000.20200629.154518394.GIS_Report_April_2019.xlsx (doc
 RPT.00015933.0000000000000000.20200629.154518393.GIS_Report_September_2019.xlsx (doclookupId 721696776)
 RPT.00015933.0000000000000000.20200629.154518310.GIS_Report_May_2020.xlsx (doclookupId 721696775)
 RPT.00015933.0000000000000000.20200629.154518297.GIS_Report_October_2019.xlsx (doclookupId 721696774)
+```
 
 ### Sheets and header rows
 
 Both files, sheet `Project Details - Large Gen`, header row 31 (rows 30-35 carry group and sub-headers). Header row 31 as read:
 
-`INR | Project Name | GIM Study Phase | Interconnecting Entity | POI Location | County | CDR Reporting Zone | Projected COD | Fuel | Technology | Capacity (MW) | [Change indicators: Proj Name, MW Size, COD, SFS/NtP, FIS Request, Status Change INA-to-PLN] | [Approval Date for Submission of Proof of Site Control] | Screening Study Started | Screening Study Complete | FIS Requested | FIS Approved | Economic Study Required | IA Signed | [Financial Security and Notice to Proceed Provided] | Air Permit | GHG Permit | Water Availability | Meets Planning Guide Section 6.9(1) Requirements for Inclusion in Planning Models | Meets All Planning Guide Section 6.9 Requirements for Inclusion in Planning Models | [Meets Planning Guide QSA (Section 5.9) Prerequisites] | Construction Start | Construction End | Approved for Energization | Approved for Synchronization | Comment`
+```
+INR | Project Name | GIM Study Phase | Interconnecting Entity | POI Location | County | CDR Reporting Zone | Projected COD | Fuel | Technology | Capacity (MW) | [Change indicators: Proj Name, MW Size, COD, SFS/NtP, FIS Request, Status Change INA-to-PLN] | [Approval Date for Submission of Proof of Site Control] | Screening Study Started | Screening Study Complete | FIS Requested | FIS Approved | Economic Study Required | IA Signed | [Financial Security and Notice to Proceed Provided] | Air Permit | GHG Permit | Water Availability | Meets Planning Guide Section 6.9(1) Requirements for Inclusion in Planning Models | Meets All Planning Guide Section 6.9 Requirements for Inclusion in Planning Models | [Meets Planning Guide QSA (Section 5.9) Prerequisites] | Construction Start | Construction End | Approved for Energization | Approved for Synchronization | Comment
+```
 
 Study-status header: `GIM Study Phase`. Agreement-status header: `IA Signed`. The bracketed headers are the row 32-35 sub-headers for columns with no row-31 header. Group labels (row 30): `Project Attributes` (cols A-K), `Changes from Last Report` (col L), `GIM Project Milestone Dates` (cols M-AE).
 
 ### New, gone and changed rows as read
 
 The New projects (43), Gone projects (65) and Changed projects (196) lists above ARE the quoted rows/cells: each new/gone line is the project's row as read from its file (fields in D2 order), and each changed line gives the INR and every changed cell from each file. Every one of the 304 rows was checked against the two files; the counts reconcile: 1,736 later = 1,497 same + 196 changed + 43 new; 1,758 earlier = 1,497 same + 196 changed + 65 gone; D2 has 1,736 + 65 = 1,801 rows.
+Raw excerpt - D2 header and first 2 data rows as read (D2 column order):
+
+```
+key,project name,fuel,technology,county,capacity mw,projected cod,study status,agreement status,earlier capacity mw,earlier projected cod,change
+18INR0009,Eagle Pines Gas,GAS,CC,Cherokee,1173.5,2028-10-30,"SS Completed, FIS Started, No IA",,1173.5,2028-10-30,same
+20INR0286,"Wise County Power Repower (CT1, CT2)",GAS,CC,Wise,21,2026-12-19,"SS Completed, FIS Completed, IA",2001-03-19,21,2026-12-19,same
+```
+
 
 ## PROOF (PULL 2)
 
@@ -630,10 +642,7 @@ The New projects (43), Gone projects (65) and Changed projects (196) lists above
 
 ### Report-list rows
 
-The list at R1 again shows the same 101 files whose name ends `GIS_Report_<Month><Year>.xlsx`; the parsed list rows are identical to PULL 1 (the raw HTML differs by one byte only, a Dynatrace session id in a tracking script). The two latest - and the two files re-fetched - are again:
-
-RPT.00015933.0000000000000000.20261102.150249942.GIS_Report_October2026.xlsx (doclookupId 1293955078)
-RPT.00015933.0000000000000000.20261001.160829144.GIS_Report_September2026.xlsx (doclookupId 1281327706)
+The list at R1 again shows the same 101 files; parsed list rows identical to PULL 1 (raw HTML differs by one byte only, a Dynatrace session id). The two latest - October 2026 (doclookupId 1293955078) and September 2026 (doclookupId 1281327706) - are quoted in full in PROOF (PULL 1).
 
 ### Sheets and header rows
 
@@ -641,7 +650,7 @@ Both files, sheet `Project Details - Large Gen`, header row 31 - identical to PU
 
 ### New or changed rows excerpt
 
-None: the PULL 2 vs PULL 1 comparison found no new rows and no changed rows, so there is nothing to excerpt. The full D3 CSV (`tx-queue-pull2.csv`, 1,801 rows, SHA-256 `37941b0933d4d31189e05814009bbfdc4578cd5457d39f324c42697a3788f827`) is byte-identical to D2.
+None: no new or changed rows, so there is nothing to excerpt. D3 is byte-identical to D2 (same 1,801 rows, same SHA-256 - see synmerco-data below).
 
 ## PROOF (PULL 3)
 
@@ -653,7 +662,7 @@ None: the PULL 2 vs PULL 1 comparison found no new rows and no changed rows, so 
 
 ### Report-list rows
 
-Same 101 `GIS_Report_<Month><Year>.xlsx` files; parsed list rows identical to PULL 1 and PULL 2 (raw HTML identical apart from Dynatrace session ids and the jsessionid). The two latest, re-fetched again, are October 2026 (doclookupId 1293955078) and September 2026 (doclookupId 1281327706), quoted in full in PROOF (PULL 1).
+Same 101 files; parsed list rows identical to PULL 1 and PULL 2. The two latest, re-fetched again, are October 2026 and September 2026, quoted in full in PROOF (PULL 1).
 
 ### Sheets and header rows
 
@@ -661,7 +670,7 @@ Sheet `Project Details - Large Gen`, header row 31, both files - identical to PU
 
 ### New or changed rows excerpt
 
-None: no new or changed rows, so there is nothing to excerpt. D4 (1,801 rows, SHA-256 `37941b0933d4d31189e05814009bbfdc4578cd5457d39f324c42697a3788f827`) is byte-identical to D2 and D3.
+None: no new or changed rows, so there is nothing to excerpt. D4 is byte-identical to D2 and D3 (same SHA-256 - see synmerco-data below).
 
 ## Acceptance self-check (final)
 
